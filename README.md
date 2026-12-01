@@ -15,14 +15,14 @@ Swiss-system tournament manager used to run the in-person tournaments of the UPT
 
 ## Architecture
 
-```
-GitHub Pages (static index.html)
-        │  reads api-config.json
-        ▼
-Caddy (HTTPS via sslip.io, no paid domain)
-        │
-        ▼
-Node.js + Express API  ──  SQLite (server/data/tournament.db)
+```mermaid
+flowchart LR
+    V[Players' phones] --> GP["GitHub Pages<br/>static index.html"]
+    A[Organizer, admin mode] --> GP
+    GP -- "no API: works offline" --> IDB[(IndexedDB)]
+    GP -- "api-config.json" --> C["Caddy<br/>HTTPS via sslip.io"]
+    C --> API["Node.js + Express<br/>bcrypt + JWT"]
+    API --> DB[(SQLite)]
 ```
 
 - **Offline first.** Without an API the app keeps the tournament in IndexedDB, so it still works in a room with bad Wi-Fi.
